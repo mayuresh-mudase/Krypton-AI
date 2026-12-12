@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --krypton-navy: #071736;
+  --krypton-navy-soft: #0d244d;
+  --krypton-blue: #1463ff;
+  --krypton-blue-hover: #0e52db;
+  --krypton-blue-soft: #eef4ff;
+  --krypton-sky: #3b82f6;
+  --krypton-bg: #f4f7fc;
+  --krypton-surface: #ffffff;
+  --krypton-surface-tint: #f8fbff;
+  --krypton-border: #dce6f7;
+  --krypton-text: #081b3a;
+  --krypton-text-muted: #526484;
+}
+
+@theme inline {
+  --color-background: var(--krypton-bg);
+  --color-foreground: var(--krypton-text);
+  --font-sans: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  border-color: var(--krypton-border);
+}
+
+html,
+body {
+  background-color: var(--krypton-bg);
+  color: var(--krypton-text);
+  font-family: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle scrollbars for desktop sidebar & tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 99, 255, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 99, 255, 0.38);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #krypton-printable-resume,
+  #krypton-printable-resume *,
+  #krypton-printable-readiness-report,
+  #krypton-printable-readiness-report * {
+    visibility: visible;
+  }
+  #krypton-printable-resume,
+  #krypton-printable-readiness-report {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}
