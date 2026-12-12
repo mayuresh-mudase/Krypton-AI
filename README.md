@@ -132,3 +132,6 @@ npm run start    # Start production Node.js server
 - **Runtime Compatibility**: Built cleanly as a single Next.js App Router deployment targeting **Vercel**. There is no separate Python or FastAPI backend; all API routes declare `export const runtime = "nodejs";` and `export const maxDuration = 30;`, and [next.config.ts](./next.config.ts) marks `unpdf` and `mammoth` as `serverExternalPackages`.
 - **File Upload Limit**: Resume uploads are validated on both client and server at **4 MB max** to stay safely below Vercel's 4.5 MB Serverless Function request payload limit.
 - **Persistence Scope (Honest Status)**: Student workspace data currently persists locally per browser (`localStorage` via `StudentContext`) with JSON backup export/import-ready snapshots in `/settings`. Remote multi-user PostgreSQL tables and Supabase Authentication/RLS sync are **not** yet implemented; the `src/services/db/supabase.ts` boundary reports configuration readiness only.
+
+## Deployed link
+https://krypton-ai-gamma.vercel.app/
